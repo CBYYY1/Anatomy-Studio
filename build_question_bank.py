@@ -24,12 +24,46 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-WORK = os.path.dirname(HERE)                 # D:\解剖助手
+
+
+def _to_native_path(p):
+    """在 WSL / Linux 下将类似 D:\\foo 的 Windows 路径转换为 /mnt/d/foo。"""
+    if not p or os.name == "nt":
+        return p
+    m = re.match(r"^([A-Za-z]):[\\/](.*)$", p)
+    if m:
+        drive, rest = m.group(1).lower(), m.group(2).replace("\\", "/")
+        return f"/mnt/{drive}/{rest}"
+    return p
+
+
+def _resolve_work():
+    candidates = [
+        os.environ.get("ANATOMY_WORK", "").strip(),
+        os.path.dirname(HERE),
+        "/mnt/d/解剖助手",
+    ]
+    for c in candidates:
+        if not c:
+            continue
+        c = _to_native_path(c)
+        if os.path.abspath(c) != os.path.abspath(HERE) and os.path.isfile(
+                os.path.join(c, "build_question_bank.py")):
+            return c
+    return os.path.dirname(HERE)
+
+
+WORK = _resolve_work()                       # D:\解剖助手 (WSL: /mnt/d/解剖助手)
 sys.path.insert(0, WORK)
 
 import build_question_bank as core           # noqa: E402  v1 的匹配引擎
 
-VAULT = core.VAULT
+core.WORK = WORK
+core.RAW_Q = os.path.join(WORK, "_work", "all_root_questions.json")
+core.RAW_A = os.path.join(WORK, "answers_raw.json")
+core.RAW_C = os.path.join(WORK, "raw_chapters.json")
+VAULT = _to_native_path(os.environ.get("ANATOMY_VAULT", "").strip() or core.VAULT)
+core.VAULT = VAULT
 OUT = os.path.join(HERE, "data")
 LETTERS = core.LETTERS
 log = core.log
@@ -128,7 +162,8 @@ def index_vault_media():
     """建立「文件名 -> 相对路径」索引，用于解析 ![[只有文件名.png]] 这种写法。"""
     by_name, by_path = {}, {}
     for root, _dirs, files in os.walk(VAULT):
-        if "\\.obsidian" in root or "\\.check" in root:
+        parts = set(root.replace("\\", "/").split("/"))
+        if ".obsidian" in parts or ".check" in parts:
             continue
         for f in files:
             if os.path.splitext(f)[1].lower() not in (
@@ -172,7 +207,10 @@ APP_RELEASE_NOTES = (
     "支持应用一键自动更新与热重启、错题存量与突击队列完整概览、"
     "解除 20 题抢救上限、同步最新章节笔记映射。"
 )
-BANK_CHANGELOG = "同步最新 Obsidian 章节笔记映射、图谱与靶向解析缓存"
+BANK_CHANGELOG = (
+    "同步新版王晶课件与 402 篇 Obsidian 笔记（含神经系统、感觉器、内分泌、"
+    "脉管升级与历年真题汇总），更新图谱与靶向解析缓存"
+)
 
 
 def _read_old_manifest():

@@ -6,14 +6,14 @@
  "model": 163,
  "with_answer": 1917,
  "with_context": 1917,
- "with_images": 243,
- "images_total": 425,
- "with_option_matrix": 1835,
- "option_cells_filled": 7777,
+ "with_images": 342,
+ "images_total": 678,
+ "with_option_matrix": 1844,
+ "option_cells_filled": 8135,
  "option_cells_total": 9585,
  "negation_warning": 158,
- "keywords_coverage": 1891,
+ "keywords_coverage": 1895,
  "no_match": 0,
- "knowledge_terms": 771,
- "dir_filtered": 12
+ "knowledge_terms": 1028,
+ "dir_filtered": 13
 }

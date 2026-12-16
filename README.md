@@ -1,7 +1,7 @@
 # Anatomy Studio · 人体结构学智能刷题与错题管理系统
 
 面向在校医学专业学生的《人体结构学》（系统解剖学 + 组织学与胚胎学）本地刷题工具：
-把 **1917 道课程习题**、**243 道配图真题（内置 233 张解剖图谱 / 组胚切片）** 与 **306 篇结构化课堂笔记** 绑定在一起，
+把 **1917 道课程习题**、**342 道配图真题（内置 437 张解剖图谱 / 组胚切片）** 与 **402 篇结构化课堂笔记** 绑定在一起，
 配合大模型提供靶向破题与干扰项排雷，并把错题按遗忘风险排序，直接给出考前该看哪几道。
 
 题库来自课程配套练习，答案逐题核验；笔记来自按照课程进度整理的 Obsidian 知识库。
@@ -13,7 +13,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10+-0e7a56.svg?style=flat&logo=python&logoColor=white)](https://www.python.org/)
 [![React](https://img.shields.io/badge/Frontend-React%20%2B%20FastAPI-0e7a56.svg?style=flat)](#目录结构)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0e7a56.svg?style=flat&logo=windows&logoColor=white)](#免安装便携版推荐)
-[![Question Bank](https://img.shields.io/badge/题库覆盖-1917题%20%7C%20233张图谱同步-1f6feb.svg?style=flat)](#知识库覆盖进度-knowledge-base-roadmap)
+[![Question Bank](https://img.shields.io/badge/题库覆盖-1917题%20%7C%20437张图谱同步-1f6feb.svg?style=flat)](#知识库覆盖进度-knowledge-base-roadmap)
 [![GitHub release](https://img.shields.io/github/v/release/CBYYY1/Anatomy-Studio?label=release&color=0e7a56&style=flat)](https://github.com/CBYYY1/Anatomy-Studio/releases)
 
 **[下载免安装便携版](https://github.com/CBYYY1/Anatomy-Studio/releases) · [快速开始](#快速开始-quick-start) · [知识库覆盖进度](#知识库覆盖进度-knowledge-base-roadmap) · [常见问题](#常见问题)**
@@ -45,7 +45,7 @@
 题库规模与覆盖：
 
 - 单选 1578 道，多选 339 道；排除 163 道依赖三维模型的题型（当前版本不呈现）
-- 1917 道全部带笔记正文溯源（命中 222 篇笔记），1835 道带选项级定义，243 道带图谱 / 切片（共 425 张次，题库引用 211 个文件，内置媒体包共 233 张）
+- 1917 道全部带笔记正文溯源（命中 307 篇笔记），1844 道带选项级定义，342 道带图谱 / 切片（共 678 张次，题库引用 361 个文件，内置媒体包共 437 张）
 - 章节按课程原始体系分为 6 篇 17 章，支持「篇 → 章」两级多选筛选
 
 ---
@@ -113,10 +113,10 @@
   "app_version": "2.2.0",
   "app_release_notes": "支持应用一键自动更新与热重启、错题存量与突击队列完整概览、解除 20 题抢救上限、同步最新章节笔记映射。",
   "release_url": "https://github.com/CBYYY1/Anatomy-Studio/releases",
-  "bank_version": "2026.11.19.1",
-  "bank_updated_at": "2026-11-19 14:25:43",
-  "bank_changelog": "同步最新 Obsidian 章节笔记映射、图谱与靶向解析缓存",
-  "stats": { "total_questions": 1917, "matched_notes": 222, "media_count": 211 }
+  "bank_version": "2026.12.16.1",
+  "bank_updated_at": "2026-12-16 18:43:40",
+  "bank_changelog": "同步新版王晶课件与 402 篇 Obsidian 笔记（含神经系统、感觉器、内分泌、脉管升级与历年真题汇总），更新图谱与靶向解析缓存",
+  "stats": { "total_questions": 1917, "matched_notes": 307, "media_count": 361 }
 }
 ```
 
@@ -152,10 +152,10 @@
 
 | 项目 | 覆盖情况 |
 | --- | --- |
-| 概念条目 | 306 篇（全库共 327 篇 Markdown 笔记；运动系统、内脏学、脉管与感觉器持续扩充中） |
-| 章节核心讲义与知识切片 | 已结构化拆解 4523 个检索小节 |
-| 课堂思考题 | 7 篇章节思考题汇总，带完整参考答案与双链 |
-| 术语覆盖 | 题库中 98.6%（1891 / 1917 道）的题目命中 1083 条解剖学专业术语词典 |
+| 概念条目 | 402 篇（全库共 440 篇 Markdown 笔记；已覆盖运动、内脏、内分泌、脉管、感觉器与神经系统全章） |
+| 章节核心讲义与知识切片 | 已结构化拆解 6422 个检索小节 |
+| 课堂思考题与历年真题 | 7 篇章节思考题汇总 + 1 篇历年期末真题与划重点汇总，带完整参考答案与双链 |
+| 术语覆盖 | 题库中 98.9%（1895 / 1917 道）的题目命中 1575 条解剖学专业术语词典 |
 
 **你不需要重新下载软件来获取后续更新**：维护者补完章节笔记并重建题库后，点右上角「同步题库」就能拿到最新的笔记原文、图谱与解析。
 如果某道题暂时只匹配到较宏观的段落，说明那一章的笔记还在补写中——这也是题库里保留笔记原始 Markdown（而不是预先总结的结论）的原因。
@@ -239,7 +239,7 @@ copy .env.example .env
 | 文件 | 内容 | 是否入库 |
 | --- | --- | --- |
 | `data/questions.json` | 题库与笔记映射（约 7 MB） | ✅ 随仓库分发 |
-| `data/media/` | 图谱与组胚切片（233 张，约 32.7 MB） | ✅ 随仓库分发 |
+| `data/media/` | 图谱与组胚切片（437 张，约 45.5 MB） | ✅ 随仓库分发 |
 | `data/user_config.json` | 你的 API Key 与界面偏好 | ❌ 已 `.gitignore` |
 | `data/user_progress.json` | 错题、收藏、作答历史 | ❌ 已 `.gitignore` |
 
