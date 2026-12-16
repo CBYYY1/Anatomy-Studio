@@ -6,7 +6,7 @@ import {
 import { useStore } from "../store";
 import { Ring, Heat, Bar } from "../components/Bits";
 import Chart, { roseOption, rankOption } from "../components/Chart";
-import { WrongOverviewModal, CramOverviewModal } from "../components/OverviewModals";
+import { WrongOverviewModal, CramOverviewModal, StarredOverviewModal } from "../components/OverviewModals";
 import { api } from "../api";
 
 export default function Home({ go }) {
@@ -16,6 +16,7 @@ export default function Home({ go }) {
   const [cramLimit, setCramLimit] = useState("50"); // "20" | "50" | "100" | "all"
   const [wrongOpen, setWrongOpen] = useState(false);
   const [cramOpen, setCramOpen] = useState(false);
+  const [starredOpen, setStarredOpen] = useState(false);
 
   // 失分概念 Top：从进度里取出错过的题，按关键词累计错误次数
   useEffect(() => {
@@ -179,7 +180,13 @@ export default function Home({ go }) {
                 onClick={() => setWrongOpen(true)}
                 title="点击查看错题存量概览"
               />
-              <MiniNum label="收藏" value={stats.starred} tone="yellow" />
+              <MiniNum
+                label="收藏"
+                value={stats.starred}
+                tone="yellow"
+                onClick={() => setStarredOpen(true)}
+                title="点击查看收藏题目概览"
+              />
             </div>
           </div>
         </motion.div>
@@ -369,7 +376,7 @@ export default function Home({ go }) {
         </motion.div>
       </div>
 
-      {/* 弹窗：错题存量概览 / 突击队列完整概览 */}
+      {/* 弹窗：错题存量概览 / 突击队列完整概览 / 收藏题目概览 */}
       <WrongOverviewModal open={wrongOpen} onClose={() => setWrongOpen(false)} go={go} />
       <CramOverviewModal
         open={cramOpen}
@@ -377,21 +384,32 @@ export default function Home({ go }) {
         go={go}
         defaultLimit={cramLimit}
       />
+      <StarredOverviewModal open={starredOpen} onClose={() => setStarredOpen(false)} go={go} />
     </div>
   );
 }
 
 function MiniNum({ label, value, tone = "white", onClick, title }) {
   const tones = { white: "text-ink-900", red: "text-apple-red", yellow: "text-apple-yellow" };
+  const btnTones = {
+    red: "border-apple-red/15 bg-apple-red/[0.03] hover:border-apple-red/35 hover:bg-apple-red/[0.07]",
+    yellow: "border-apple-yellow/25 bg-apple-yellow/[0.045] hover:border-apple-yellow/45 hover:bg-apple-yellow/[0.09]",
+    white: "border-ink-950/10 bg-ink-950/[0.025] hover:border-ink-950/20 hover:bg-ink-950/[0.05]",
+  };
+  const labelTones = {
+    red: "text-apple-red/80",
+    yellow: "text-apple-yellow",
+    white: "text-ink-900/65",
+  };
   if (typeof onClick === "function") {
     return (
       <button
         type="button"
         onClick={onClick}
         title={title}
-        className="group -mx-2 -my-1.5 rounded-xl border border-apple-red/15 bg-apple-red/[0.03] px-2.5 py-1.5 text-left transition-colors hover:border-apple-red/35 hover:bg-apple-red/[0.07]"
+        className={`group -mx-1.5 -my-1.5 rounded-xl border px-2.5 py-1.5 text-left transition-colors ${btnTones[tone] || btnTones.white}`}
       >
-        <p className="flex items-center gap-0.5 text-[10.5px] font-medium text-apple-red/80">
+        <p className={`flex items-center gap-0.5 text-[10.5px] font-medium ${labelTones[tone] || labelTones.white}`}>
           {label}
           <ChevronRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
         </p>

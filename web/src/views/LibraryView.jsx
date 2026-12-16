@@ -11,6 +11,7 @@ export default function LibraryView({ go }) {
   const [kw, setKw] = useState("");
   const [chapter, setChapter] = useState([]);     // 多选："运动系统/肌学" 等组合键
   const [type, setType] = useState("");
+  const [onlyStarred, setOnlyStarred] = useState(false);
   const [page, setPage] = useState(1);
 
   // 两级章节树（篇 → 章）；后端没给就现场聚合
@@ -39,11 +40,12 @@ export default function LibraryView({ go }) {
         if (!wanted.includes(combo) && !wanted.includes(q.chapter)) return false;
       }
       if (type && q.type !== type) return false;
+      if (onlyStarred && !progress.questions?.[q.id]?.starred) return false;
       if (!k) return true;
       return q.stem.includes(k) || (q.keywords || []).some((x) => x.includes(k));
     });
     return out;
-  }, [list, kw, chapter, type]);
+  }, [list, kw, chapter, type, onlyStarred, progress.questions]);
 
   // 搜索条件变了就回到第一页，避免停在一个空页上
   const visible = rows.slice(0, page * PAGE);
@@ -97,6 +99,21 @@ export default function LibraryView({ go }) {
             }}
             options={[["", "全部题型"], ["single", "单选"], ["multiple", "多选"]]}
           />
+          <button
+            type="button"
+            onClick={() => {
+              setOnlyStarred((v) => !v);
+              setPage(1);
+            }}
+            className={`flex items-center gap-1.5 rounded-full border px-3 py-2 text-[12.5px] font-medium transition-colors ${
+              onlyStarred
+                ? "border-apple-yellow/45 bg-apple-yellow/15 text-apple-yellow"
+                : "border-ink-950/10 bg-ink-950/[0.04] text-ink-900/68 hover:border-ink-950/20 hover:text-ink-900/90"
+            }`}
+          >
+            <Star className="h-3.5 w-3.5" fill={onlyStarred ? "currentColor" : "none"} />
+            只看收藏
+          </button>
 
           <span className="ml-auto text-[12px] tabular-nums text-ink-900/40">
             {rows.length} 题

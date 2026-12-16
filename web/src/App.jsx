@@ -2,12 +2,12 @@ import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Activity, AlertTriangle, BookOpen, LayoutGrid, Library, Loader2,
-  Settings as SettingsIcon, Sparkles, Target,
+  Settings as SettingsIcon, Sparkles, Star, Target,
 } from "lucide-react";
 import { useStore } from "./store";
 import SyncChip from "./components/SyncChip";
 import UpdatePrompt from "./components/UpdatePrompt";
-import { CramOverviewModal } from "./components/OverviewModals";
+import { CramOverviewModal, StarredOverviewModal } from "./components/OverviewModals";
 import Home from "./views/Home";
 import Practice from "./views/Practice";
 import Analysis from "./views/Analysis";
@@ -121,6 +121,7 @@ export default function App() {
 function Shell({ children, nav, route, go, meta, stats }) {
   const { setSettingsOpen } = useStore();
   const [navCramOpen, setNavCramOpen] = useState(false);
+  const [navStarredOpen, setNavStarredOpen] = useState(false);
   return (
     <div className="relative min-h-full">
       <div className="aurora">
@@ -171,6 +172,17 @@ function Shell({ children, nav, route, go, meta, stats }) {
                   <span className="chip tabular-nums">
                     {(stats.accuracy * 100).toFixed(0)}% 正确率
                   </span>
+                  {stats.starred > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setNavStarredOpen(true)}
+                      title="点击展开收藏题目概览"
+                      className="chip border-apple-yellow/30 bg-apple-yellow/10 tabular-nums text-apple-yellow transition-colors hover:border-apple-yellow/50 hover:bg-apple-yellow/15"
+                    >
+                      <Star className="h-3 w-3" fill="currentColor" />
+                      {stats.starred} 收藏
+                    </button>
+                  )}
                   {stats.urgent > 0 && (
                     <button
                       type="button"
@@ -208,11 +220,18 @@ function Shell({ children, nav, route, go, meta, stats }) {
         {children}
       </main>
       {go && (
-        <CramOverviewModal
-          open={navCramOpen}
-          onClose={() => setNavCramOpen(false)}
-          go={go}
-        />
+        <>
+          <CramOverviewModal
+            open={navCramOpen}
+            onClose={() => setNavCramOpen(false)}
+            go={go}
+          />
+          <StarredOverviewModal
+            open={navStarredOpen}
+            onClose={() => setNavStarredOpen(false)}
+            go={go}
+          />
+        </>
       )}
     </div>
   );
