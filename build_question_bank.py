@@ -208,8 +208,8 @@ APP_RELEASE_NOTES = (
     "解除 20 题抢救上限、同步最新章节笔记映射。"
 )
 BANK_CHANGELOG = (
-    "同步新版王晶课件与 402 篇 Obsidian 笔记（含神经系统、感觉器、内分泌、"
-    "脉管升级与历年真题汇总），更新图谱与靶向解析缓存"
+    "修复「第一节 总论」同名小节归类冲突（心血管系统 297→310 题、淋巴系统 62→80 题、"
+    "肌学 148→117 题，各章理论题量与解剖助手软件完全对齐），并同步新增 28 道 AI 靶向解析缓存"
 )
 
 
@@ -306,6 +306,7 @@ def build():
     qs = json.loads(read(core.RAW_Q))
     answers = json.loads(read(core.RAW_A))
     chap_best = core.load_chapter_paths()
+    chap_by_id = core.load_chapter_paths_by_id()
     terms = core.build_term_dict()
     log(f"[1/6] 术语词典 {len(terms)} 条")
 
@@ -353,7 +354,7 @@ def build():
     for q in qs:
         qid = q["id"]
         zjname = q["zjname"]
-        path = chap_best.get(zjname) or [zjname]
+        path = chap_by_id.get(q.get("zjid")) or chap_best.get(zjname) or [zjname]
         module = norm_module(path)
         chapter = norm_chapter(path)
         chapter_full = "-".join(core.chapter_labels(path))
